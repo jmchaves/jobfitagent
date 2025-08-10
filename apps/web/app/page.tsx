@@ -56,11 +56,12 @@ export default function Page() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: url || undefined, resumePdfBase64: resumePdfBase64 || undefined }),
       });
-      if (!res.ok) {
-        const msg = await res.text();
-        throw new Error(msg || `Request failed with ${res.status}`);
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok || payload?.success === false) {
+        const friendly = payload?.error || (typeof payload === "string" ? payload : null);
+        throw new Error(friendly || `Request failed with ${res.status}`);
       }
-      const data: AgentOutput = await res.json();
+      const data: AgentOutput = payload;
       setResult(data);
     } catch (err: any) {
       setError(err?.message || "Unknown error");
