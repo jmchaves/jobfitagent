@@ -5,7 +5,7 @@ type Props = {
   url: string;
   onUrlChange: (v: string) => void;
   resumeFileName: string;
-  fileInputRef: React.RefObject<HTMLInputElement | null>;
+  fileInputRef: React.Ref<HTMLInputElement>;
   onFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   canSubmit: boolean;
   isLoading: boolean;

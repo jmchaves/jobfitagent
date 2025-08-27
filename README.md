@@ -8,9 +8,14 @@ An AI-powered tool that tailors your resume and cover letter to a specific job p
 - A keyword coverage score with a visual progress bar
 
 
+## Live demo
+
+Visit the hosted app: [jobfitagent.netlify.app](https://jobfitagent.netlify.app/)
+
+
 ## Features
 
-- Next.js 14 app with a clean, presentation-ready UI
+- Next.js 15 app with a clean, presentation-ready UI
 - Resume text extraction in the API using `pdf-parse`
 - Agent logic (LangChain + OpenAI) in a separate package
 - Modular, reusable React components
@@ -19,7 +24,7 @@ An AI-powered tool that tailors your resume and cover letter to a specific job p
 
 ## Tech stack
 
-- Web: Next.js 14, React 18, Tailwind CSS, TypeScript
+- Web: Next.js 15, React 18, Tailwind CSS, TypeScript
 - Agent: LangChain, OpenAI SDK, Zod
 - Monorepo: pnpm workspaces
 

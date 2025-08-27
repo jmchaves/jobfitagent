@@ -8,7 +8,8 @@ import { JobSchema, Job } from "../schema";
  * Extracts structured job data from raw text using LangChain + OpenAI.
  */
 export default async function extractJob(input: { text: string; source: string }): Promise<Job> {
-  const parser = StructuredOutputParser.fromZodSchema(JobSchema);
+  const SOP: any = StructuredOutputParser as any;
+  const parser: any = SOP.fromZodSchema(JobSchema as any);
 
   const formatInstructions = parser.getFormatInstructions();
 
@@ -46,10 +47,10 @@ Rules:
     apiKey: process.env.OPENAI_API_KEY,
   });
 
-  const chain = prompt.pipe(model).pipe(parser);
+  const chain = (prompt as any).pipe(model as any).pipe(parser as any);
 
-  return await chain.invoke({
+  return (await (chain as any).invoke({
     source: input.source,
     text: input.text,
-  });
+  })) as Job;
 }

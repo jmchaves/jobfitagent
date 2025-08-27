@@ -8,7 +8,8 @@ import { ProfileSchema, Profile } from "../schema";
  * Output is validated against ProfileSchema.
  */
 export default async function extractProfileFromResumeText(resumeText: string): Promise<Profile> {
-  const parser = StructuredOutputParser.fromZodSchema(ProfileSchema);
+  const SOP: any = StructuredOutputParser as any;
+  const parser: any = SOP.fromZodSchema(ProfileSchema as any);
 
   const formatInstructions = parser.getFormatInstructions();
 
@@ -46,9 +47,9 @@ Rules:
     apiKey: process.env.OPENAI_API_KEY,
   });
 
-  const chain = prompt.pipe(model).pipe(parser);
+  const chain = (prompt as any).pipe(model as any).pipe(parser as any);
 
-  const profile = await chain.invoke({ resumeText });
+  const profile = (await (chain as any).invoke({ resumeText })) as Profile;
   return profile;
 }
 
